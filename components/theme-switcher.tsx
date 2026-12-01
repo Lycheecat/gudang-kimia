@@ -10,16 +10,25 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Laptop, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+// Hydration gate. `next-themes` cannot read localStorage during SSR, so
+// `theme` is undefined on the server and defined on the client - rendering the
+// theme icon before hydration finishes would be a mismatch. React defines
+// getServerSnapshot as the value for the server render and the hydration pass,
+// so this flips to true only once the client has taken over. Defined at module
+// scope so the identity is stable and React never resubscribes.
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 const ThemeSwitcher = () => {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
   const { theme, setTheme } = useTheme();
-
-  // useEffect only runs on the client, so now we can safely show the UI
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted) {
     return null;
