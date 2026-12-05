@@ -145,17 +145,75 @@ Do not overwrite existing files without inspecting them.
 Do not perform destructive database operations
 without explicit approval.
 
-## 9. Development Phases
+## 9. Language and Content
 
-Phase 0: Project foundation.
-Phase 1: Storefront UI.
-Phase 2: Database and backend.
-Phase 3: Admin dashboard.
-Phase 4: Ordering system.
-Phase 5: Security and compliance.
-Phase 6: Testing and QA.
-Phase 7: Production deployment.
+Website languages:
+- Bahasa Indonesia is the default website language.
+- English is the secondary website language.
+- Planned language selector: ID | EN.
+- UI copy must support both languages.
+
+Bilingual routing and localization belong to Phase 1.
+Until then, UI copy is Bahasa Indonesia and the root
+`<html lang>` is `id`.
+
+Code and documentation:
+- Code identifiers use English.
+- Code comments use English.
+- Technical documentation uses English.
+
+Content rules:
+- Do not invent business information.
+- Do not invent contact details.
+- Do not invent product specifications.
+- Do not invent compliance or regulatory claims.
+
+## 10. Repository Conventions
+
+- Never commit secrets or environment files.
+- Only `.env.example` is tracked, and it must contain
+  placeholders only.
+- Prefer small, reviewable changes.
+- Do not commit or push without explicit approval.
+- Run ESLint and TypeScript checks before proposing changes.
+
+## 11. Development Phases
+
+Phase 0: Project foundation and cleanup.
+Phase 1: Storefront, bilingual routing, product catalog,
+         and inquiry flow.
+Phase 2: Supabase integration, database, authentication,
+         and administration.
+Phase 3: Testing.
+Phase 4: Security hardening.
+Phase 5: Deployment.
+Phase 6: Operational improvements.
 
 Only work on the phase explicitly requested.
 
 Do not implement the entire application at once.
+
+### Phase 0 Breakdown
+
+Phase 0.1: Repository and Next.js initialization.
+           Commit: f8dcd29
+
+Phase 0.2: Supabase starter integration.
+           Commit: 77c161a
+
+Phase 0.3A: Dependency and build configuration hardening.
+            Exact version pins, eslint-config-next 16
+            alignment, flat ESLint config, typecheck script,
+            cacheComponents disabled.
+            Commit: ef1e504
+
+Phase 0.3B: Environment validation.
+            Zod public environment schema, fail-fast on
+            invalid configuration, removal of non-null
+            assertions, .gitignore hardening.
+            Commit: 834be6d
+
+Phase 0.3C: Starter cleanup, project identity, and
+            repository hygiene.
+
+Supabase project creation is deferred until Phase 2.

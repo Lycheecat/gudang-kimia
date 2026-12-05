@@ -1,110 +1,133 @@
-<a href="https://demo-nextjs-with-supabase.vercel.app/">
-  <img alt="Next.js and Supabase Starter Kit - the fastest way to build apps with Next.js and Supabase" src="https://demo-nextjs-with-supabase.vercel.app/opengraph-image.png">
-  <h1 align="center">Next.js and Supabase Starter Kit</h1>
-</a>
+# Gudang Kimia
 
-<p align="center">
- The fastest way to build apps with Next.js and Supabase
-</p>
+B2B catalog platform for chemical and industrial supplies, serving businesses,
+procurement teams, and industrial operations across Pulau Jawa, Indonesia.
 
-<p align="center">
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#demo"><strong>Demo</strong></a> ·
-  <a href="#deploy-to-vercel"><strong>Deploy to Vercel</strong></a> ·
-  <a href="#clone-and-run-locally"><strong>Clone and run locally</strong></a> ·
-  <a href="#feedback-and-issues"><strong>Feedback and issues</strong></a>
-  <a href="#more-supabase-examples"><strong>More Examples</strong></a>
-</p>
-<br/>
+> **Status:** Phase 0 — project foundation. No product catalog or database yet.
+> See [Roadmap](#roadmap) and `CLAUDE.md` for the full plan.
 
-## Features
+## Business model
 
-- Works across the entire [Next.js](https://nextjs.org) stack
-  - App Router
-  - Pages Router
-  - Proxy
-  - Client
-  - Server
-  - It just works!
-- supabase-ssr. A package to configure Supabase Auth to use cookies
-- Password-based authentication block installed via the [Supabase UI Library](https://supabase.com/ui/docs/nextjs/password-based-auth)
-- Styling with [Tailwind CSS](https://tailwindcss.com)
-- Components with [shadcn/ui](https://ui.shadcn.com/)
-- Optional deployment with [Supabase Vercel Integration and Vercel deploy](#deploy-your-own)
-  - Environment variables automatically assigned to Vercel project
+- Product catalog with search and category filtering
+- Product detail pages including specifications and SDS document information
+- Manual inquiry flow; ordering completed over WhatsApp
+- Manual payment handling
+- Admin-managed inventory
 
-## Demo
+Scale: 50–200 products, 1–2 administrators.
 
-You can view a fully working demo at [demo-nextjs-with-supabase.vercel.app](https://demo-nextjs-with-supabase.vercel.app/).
+## Technology stack
 
-## Deploy to Vercel
+| Area | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript (strict) |
+| UI | React 19, Tailwind CSS 3, shadcn/ui |
+| Validation | Zod |
+| Database / Auth / Storage | Supabase |
+| Hosting | Vercel |
 
-Vercel deployment will guide you through creating a Supabase account and project.
+Planned but not yet installed: React Hook Form, Vitest, Playwright.
 
-After installation of the Supabase integration, all relevant environment variables will be assigned to the project so the deployment is fully functioning.
+## Languages
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&project-name=nextjs-with-supabase&repository-name=nextjs-with-supabase&demo-title=nextjs-with-supabase&demo-description=This+starter+configures+Supabase+Auth+to+use+cookies%2C+making+the+user%27s+session+available+throughout+the+entire+Next.js+app+-+Client+Components%2C+Server+Components%2C+Route+Handlers%2C+Server+Actions+and+Middleware.&demo-url=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2F&external-id=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&demo-image=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2Fopengraph-image.png)
+- **Bahasa Indonesia** — default website language
+- **English** — secondary website language
+- Planned language selector: `ID | EN`
 
-The above will also clone the Starter kit to your GitHub, you can clone that locally and develop locally.
+Bilingual routing and localization are Phase 1. Code identifiers, comments, and
+technical documentation are written in English.
 
-If you wish to just develop locally and not deploy to Vercel, [follow the steps below](#clone-and-run-locally).
+## Getting started
 
-## Clone and run locally
+Requires Node.js `>=20.9.0` (per the `next` engine constraint).
 
-1. You'll first need a Supabase project which can be made [via the Supabase dashboard](https://database.new)
-
-2. Create a Next.js app using the Supabase Starter template npx command
-
-   ```bash
-   npx create-next-app --example with-supabase with-supabase-app
-   ```
-
-   ```bash
-   yarn create next-app --example with-supabase with-supabase-app
-   ```
-
-   ```bash
-   pnpm create next-app --example with-supabase with-supabase-app
-   ```
-
-3. Use `cd` to change into the app's directory
-
-   ```bash
-   cd with-supabase-app
-   ```
-
-4. Rename `.env.example` to `.env.local` and update the following:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=[INSERT SUPABASE PROJECT URL]
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=[INSERT SUPABASE PROJECT API PUBLISHABLE OR ANON KEY]
+```bash
+npm install
+cp .env.example .env.local   # then fill in your Supabase values
+npm run dev
 ```
 
-> [!NOTE]
-> This example uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, which refers to Supabase's new **publishable** key format.
-> Both legacy **anon** keys and new **publishable** keys can be used with this variable name during the transition period. Supabase's dashboard may show `NEXT_PUBLIC_SUPABASE_ANON_KEY`; its value can be used in this example.
-> See the [full announcement](https://github.com/orgs/supabase/discussions/29260) for more information.
+The app runs at [localhost:3000](http://localhost:3000).
 
-Both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` can be found in [your Supabase project's API settings](https://supabase.com/dashboard/project/_?showConnect=true)
+> No Supabase project exists yet — creating one is deferred to Phase 2. Until
+> then the homepage renders without environment variables, but authentication
+> routes cannot complete a real sign-in.
 
-5. You can now run the Next.js local development server:
+## Scripts
 
-   ```bash
-   npm run dev
-   ```
+| Command | Purpose |
+|---|---|
+| `npm run dev` | development server |
+| `npm run build` | production build |
+| `npm run start` | serve a production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc --noEmit` |
 
-   The starter kit should now be running on [localhost:3000](http://localhost:3000/).
+No test script yet — Vitest and Playwright arrive in a later phase.
 
-6. This template comes with the default shadcn/ui style initialized. If you instead want other ui.shadcn styles, delete `components.json` and [re-install shadcn/ui](https://ui.shadcn.com/docs/installation/next)
+## Environment variables
 
-> Check out [the docs for Local Development](https://supabase.com/docs/guides/getting-started/local-development) to also run Supabase locally.
+Validated at runtime by `lib/env/public.ts`. Missing, malformed, or placeholder
+values fail with an explicit, field-level error rather than an obscure runtime
+fault.
 
-## Feedback and issues
+| Variable | Scope | Required |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | public | yes |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | public | yes |
 
-Please file feedback and issues over on the [Supabase GitHub org](https://github.com/supabase/supabase/issues/new/choose).
+Both are intentionally public: the publishable (anon) key is a public
+identifier and grants no privileges on its own — Row Level Security enforces
+access. Server-only secrets must **never** carry the `NEXT_PUBLIC_` prefix,
+because that prefix inlines a value into the browser bundle at build time.
 
-## More Supabase examples
+See `.env.example` for the full annotated template. `.env.local` is gitignored
+and must never be committed.
 
-- [Next.js Subscription Payments Starter](https://github.com/vercel/nextjs-subscription-payments)
-- [Cookie-based Auth and the Next.js 13 App Router (free course)](https://youtube.com/playlist?list=PL5S4mPUpp4OtMhpnp93EFSo42iQ40XjbF)
-- [Supabase Auth and the Next.js App Router](https://github.com/supabase/supabase/tree/master/examples/auth/nextjs)
+## Project structure
+
+```
+app/
+  layout.tsx          root layout, metadata, theme provider
+  page.tsx            homepage (identity placeholder)
+  auth/               login, sign-up, password reset, OTP confirm route
+components/
+  ui/                 shadcn/ui primitives
+  *-form.tsx          authentication forms
+  theme-switcher.tsx
+lib/
+  env/public.ts       Zod schema for public environment variables
+  supabase/           browser, server, and proxy clients
+  utils.ts            cn() helper
+proxy.ts              Next.js 16 proxy (middleware) entry point
+```
+
+## Architecture
+
+Modular monolith, separated into presentation, business logic, data access,
+database, and external integrations.
+
+- Server Components by default; Client Components only where necessary
+- Database operations stay in server-side modules
+- Avoid duplicated business logic
+
+## Roadmap
+
+| Phase | Scope |
+|---|---|
+| **Phase 0** | Project foundation: dependency pinning, environment validation, starter cleanup, project identity |
+| **Phase 1** | Storefront, bilingual routing (ID/EN), product catalog, search and filtering, inquiry flow |
+| **Phase 2** | Supabase integration: database schema, RLS, authentication, administration |
+| **Phase 3+** | Testing, security hardening, deployment, operational improvements |
+
+Full phase breakdown and agent working conventions: `CLAUDE.md`.
+
+## Contributing conventions
+
+- Prefer small, reviewable changes
+- Never commit secrets or environment files
+- Do not invent business information, contact details, product specifications,
+  or regulatory/compliance claims
+- Run `npm run lint` and `npm run typecheck` before proposing changes
+- Do not commit or push without explicit approval

@@ -44,7 +44,11 @@ export function SignUpForm({
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/protected`,
+          // Send the confirmation link through the /auth/confirm route
+          // handler, which calls verifyOtp to establish the session and then
+          // forwards to `next`. Pointing the email straight at a page would
+          // skip that exchange.
+          emailRedirectTo: `${window.location.origin}/auth/confirm?next=%2F`,
         },
       });
       if (error) throw error;

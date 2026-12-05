@@ -7,10 +7,39 @@ const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
   : "http://localhost:3000";
 
+// Metadata copy is Bahasa Indonesia, the default site language. Per-locale
+// metadata arrives with the bilingual routing in Phase 1.
+//
+// `siteName` is the bare brand, used for openGraph.siteName and the title
+// template suffix. `siteTitle` is the fuller descriptive title shown as the
+// default <title> and in social previews.
+const siteName = "Gudang Kimia";
+const siteTitle = "Gudang Kimia — Supplier Bahan Kimia dan Material Industri";
+const siteDescription =
+  "Penyedia bahan kimia dan material industri untuk perusahaan, tim pengadaan, dan operasional industri di seluruh Pulau Jawa.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Next.js and Supabase Starter Kit",
-  description: "The fastest way to build apps with Next.js and Supabase",
+  title: {
+    default: siteTitle,
+    template: `%s | ${siteName}`,
+  },
+  description: siteDescription,
+  applicationName: siteName,
+  openGraph: {
+    type: "website",
+    siteName,
+    title: siteTitle,
+    description: siteDescription,
+    // `url` is relative to metadataBase, which resolves to VERCEL_URL in
+    // deployment and localhost otherwise. No production domain is assumed.
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 const geistSans = Geist({
@@ -25,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <body className={`${geistSans.className} antialiased`}>
         <ThemeProvider
           attribute="class"

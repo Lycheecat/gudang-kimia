@@ -1,0 +1,19 @@
+# Normalize line endings. Text files are stored with LF in the repository and
+# checked out with LF everywhere, so diffs stay stable across Windows, macOS,
+# and Linux contributors.
+* text=auto eol=lf
+
+# Binary assets: never normalize, never diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+
+# Generated. Marked for GitHub's language stats and collapsed-by-default review,
+# while still producing a normal line-by-line diff locally.
+package-lock.json linguist-generated
